@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Base Account Connection Issue - MRE</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #0052ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      margin: 10px 5px;
+    }
+    button:hover {
+      background: #0041cc;
+    }
+    #status {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f5f5f5;
+      border-radius: 8px;
+      min-height: 100px;
+    }
+    .error {
+      color: #d32f2f;
+    }
+    .success {
+      color: #2e7d32;
+    }
+  </style>
+</head>
+<body>
+  <h1>Base Account Connection Issue - MRE</h1>
+  
+  <p>This demonstrates the Base Account connection issue with AppKit v1.8.13.</p>
+  
+  <div>
+    <button id="connect-btn">Connect with Base Account</button>
+    <button id="check-config-btn">Check SDK Configuration</button>
+  </div>
+  
+  <div id="status">
+    <p><strong>Status:</strong> Ready to test</p>
+  </div>
+
+  <h2>Issue Description</h2>
+  <p>The current implementation uses deprecated parameters in the Base Account SDK configuration:</p>
+  <ul>
+    <li><code>appChainIds</code> - No longer supported in @base-org/account v2.4.0</li>
+    <li><code>preference.options</code> - No longer supported in @base-org/account v2.4.0</li>
+  </ul>
+  
+  <p>According to <a href="https://docs.base.org/base-account/quickstart/web" target="_blank">Base Account documentation</a>, 
+  the SDK should only accept <code>appName</code> and <code>appLogoUrl</code>.</p>
+
+  <h2>Expected Behavior</h2>
+  <p>Connection should succeed using the new <code>wallet_connect</code> method.</p>
+
+  <h2>Actual Behavior</h2>
+  <p>Connection fails or uses deprecated API parameters.</p>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
+
